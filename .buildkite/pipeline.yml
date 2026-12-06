@@ -1,0 +1,15 @@
+steps:
+  - label: ":oxc: lint"
+    key: "lint"
+    command:
+      - "corepack enable"
+      - "pnpm install --frozen-lockfile --ignore-scripts"
+      - "pnpm lint --quiet"
+    plugins:
+      - docker#v5.12.0:
+          image: "node:24.22.3-bookworm"
+          propagate-environment: true
+          environment:
+            - "NODE_OPTIONS=--max-old-space-size=8192"
+    agents:
+      queue: "linux-large"
